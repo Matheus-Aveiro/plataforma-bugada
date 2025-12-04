@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plataforma</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* Evita que o jumpscare seja visto antes da hora */
+      #jumpscare {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-black text-white flex items-center justify-center min-h-screen"
+  >
+    <h1 class="text-3xl sm:text-5xl font-bold">Bem-vindo 😁</h1>
+
+    <!-- Tela de jumpscare -->
+    <div
+      id="jumpscare"
+      class="fixed inset-0 bg-black flex items-center justify-center z-50"
+    >
+      <img src="susto.jpg" alt="SUSTO" class="w-full h-full object-cover" />
+    </div>
+
+    <audio id="scream" src="susto.mp3"></audio>
+
+    <script>
+      // Espera 1 segundo e dá o susto
+      setTimeout(() => {
+        document.getElementById("jumpscare").style.display = "flex";
+
+        const audio = document.getElementById("scream");
+        audio.volume = 1;
+        audio.play().catch(() => {});
+      }, 1000);
+    </script>
+  </body>
+</html>
